@@ -125,50 +125,111 @@
     });
   });
 
-  /* ---- Contact composer ------------------------------------------------------
-     No backend and nothing stored: the form drafts the message, then hands it
-     to WhatsApp or the visitor's own email app. */
+  /* ---- Contact form ------------------------------------------------------------
+     Submits to Formspree, which emails the message to me. With JavaScript the
+     message is sent in the background and a thank-you note replaces the form;
+     without it, the form posts normally to Formspree. WhatsApp stays available
+     as a second option using the same draft. */
   var form = document.getElementById("compose-form");
   if (form) {
     var errEl = form.querySelector(".error");
-    function read() {
-      var name = form.elements.name.value.trim();
-      var message = form.elements.message.value.trim();
-      if (!name) {
-        errEl.textContent = "Please add your name.";
-        form.elements.name.focus();
-        return null;
+    var sentEl = form.querySelector(".sent");
+    var sentText = form.querySelector(".sent-text");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function fail(msg, field) {
+      errEl.textContent = msg;
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.focus();
       }
-      if (!message) {
-        errEl.textContent = "Please write a short message first.";
-        form.elements.message.focus();
-        return null;
-      }
-      errEl.textContent = "";
-      return { name: name, message: message };
+      return null;
     }
+    function read(needEmail) {
+      ["name", "email", "message"].forEach(function (n) {
+        form.elements[n].removeAttribute("aria-invalid");
+      });
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      var message = form.elements.message.value.trim();
+      if (!name) return fail("Please add your name.", form.elements.name);
+      if (needEmail && !EMAIL_RE.test(email))
+        return fail("Please add a valid email address so I can reply.", form.elements.email);
+      if (!message) return fail("Please write a short message first.", form.elements.message);
+      errEl.textContent = "";
+      return { name: name, email: email, message: message };
+    }
+    function setFieldsHidden(hidden) {
+      Array.prototype.forEach.call(form.children, function (el) {
+        if (el !== sentEl && el.tagName !== "H3") el.hidden = hidden;
+      });
+    }
+
     form.addEventListener("submit", function (e) {
-      e.preventDefault(); // WhatsApp is the primary action
-      var d = read();
-      if (!d) return;
-      var text = "Hi Melvin, I'm " + d.name + ".\n\n" + d.message;
-      window.open(
-        "https://wa.me/254729563144?text=" + encodeURIComponent(text),
-        "_blank",
-        "noopener"
-      );
+      e.preventDefault();
+      var d = read(true);
+      if (!d || !window.fetch) {
+        if (d) form.submit(); // very old browsers: plain post to Formspree
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok) {
+              var msg = body && body.errors && body.errors.length
+                ? body.errors.map(function (x) { return x.message; }).join(" ")
+                : "";
+              throw new Error(msg);
+            }
+          });
+        })
+        .then(function () {
+          sentText.textContent =
+            "Thank you, " + d.name + ". Your message has reached my inbox, and I’ll reply to " +
+            d.email + " as soon as I can.";
+          form.reset();
+          setFieldsHidden(true);
+          sentEl.hidden = false;
+          sentEl.focus();
+        })
+        .catch(function (err) {
+          errEl.textContent =
+            (err && err.message ? err.message + " " : "") +
+            "Your message couldn’t be sent just now. Please try again, or use WhatsApp or email.";
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send message";
+        });
     });
-    var emailBtn = document.getElementById("compose-email");
-    if (emailBtn) {
-      emailBtn.addEventListener("click", function () {
-        var d = read();
+
+    var again = document.getElementById("compose-again");
+    if (again) {
+      again.addEventListener("click", function () {
+        sentEl.hidden = true;
+        setFieldsHidden(false);
+        form.elements.name.focus();
+      });
+    }
+
+    var waBtn = document.getElementById("compose-whatsapp");
+    if (waBtn) {
+      waBtn.addEventListener("click", function () {
+        var d = read(false);
         if (!d) return;
-        var subject = "Enquiry from your portfolio — " + d.name;
-        window.location.href =
-          "mailto:melvintabitha26@gmail.com?subject=" +
-          encodeURIComponent(subject) +
-          "&body=" +
-          encodeURIComponent(d.message);
+        var text = "Hi Melvin, I'm " + d.name + ".\n\n" + d.message;
+        window.open(
+          "https://wa.me/254729563144?text=" + encodeURIComponent(text),
+          "_blank",
+          "noopener"
+        );
       });
     }
   }

@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=43">
+  <link rel="stylesheet" href="css/main.css?v=45">
   <script>document.documentElement.classList.replace("no-js","js");</script>
   <script>
     /* Apply the chosen theme before paint so the page never flashes the wrong
@@ -681,17 +681,29 @@
             </p>
           </div>
 
-          <form class="compose" id="compose-form" novalidate>
-            <h3>Draft a message here</h3>
-            <p class="hint">Nothing is stored on this site. The buttons open WhatsApp or your own email app with the message pre-written.</p>
+          <form class="compose" id="compose-form" action="https://formspree.io/f/xwlbpyye" method="POST" novalidate>
+            <h3>Send me a message</h3>
+            <p class="hint">Your message comes straight to my inbox, and I’ll reply to the email address you give.</p>
             <label for="c-name">Your name</label>
-            <input id="c-name" name="name" type="text" autocomplete="name" required>
+            <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            <label for="c-email">Your email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
             <label for="c-message">Message</label>
-            <textarea id="c-message" name="message" required placeholder="What are you building, or what do you need?"></textarea>
-            <p class="error" role="alert" aria-live="polite"></p>
+            <textarea id="c-message" name="message" required maxlength="5000" placeholder="What are you building, or what do you need?"></textarea>
+            <input type="hidden" name="_subject" value="New message from your portfolio">
+            <div class="hp" aria-hidden="true">
+              <label for="c-gotcha">Leave this field empty</label>
+              <input id="c-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="error" role="alert" aria-live="assertive"></p>
             <div class="actions">
-              <button class="btn" type="submit">Send via WhatsApp</button>
-              <button class="btn btn-ghost" type="button" id="compose-email">Send via email</button>
+              <button class="btn" type="submit">Send message</button>
+              <button class="btn btn-ghost" type="button" id="compose-whatsapp">Or send via WhatsApp</button>
+            </div>
+            <div class="sent" role="status" aria-live="polite" tabindex="-1" hidden>
+              <p class="sent-title">Message sent ✓</p>
+              <p class="sent-text"></p>
+              <button class="btn btn-ghost" type="button" id="compose-again">Send another message</button>
             </div>
           </form>
         </div>
@@ -727,7 +739,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=17" defer></script>
+  <script src="js/main.js?v=18" defer></script>
   <script src="js/certificates.js?v=4" defer></script>
   <script src="js/terminal.js?v=17" defer></script>
 </body>
