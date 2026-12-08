@@ -181,7 +181,7 @@ SKILLS = [
                  "React Hook Form, React Router"),
     ("Backend &amp; Frameworks", "Django, Django REST Framework, Flask, FastAPI"),
     ("Databases", "PostgreSQL, MySQL, MongoDB, SQLite, Redis"),
-    ("Tools &amp; DevOps", "Git, GitHub, Docker, Kubernetes (learning), "
+    ("Tools &amp; DevOps", "Git, GitHub, Docker, Kubernetes, "
                            "Postman, Ngrok, Vercel, Render, Neon, Oracle Cloud, "
                            "Netlify, Firebase"),
     ("APIs &amp; Integrations", "RESTful API development, Safaricom Daraja "
@@ -192,6 +192,29 @@ SKILLS = [
 ]
 
 EXPERIENCE = [
+    {
+        "org": "Dr Sofiat Olaosebikan, Lecturer, International Speaker and "
+               "Founder of CSA Africa",
+        "role": "Freelance Web Developer, Sole Developer: Design, Build "
+                "and Deployment &nbsp;|&nbsp; "
+                + link("sofiatolaosebikan.com", "https://sofiatolaosebikan.com"),
+        "bullets": [
+            "I designed, built, and deployed a seven-page website for a "
+            "University of Glasgow lecturer and international speaker in HTML, "
+            "CSS, and vanilla JavaScript on Vercel, with no framework.",
+            "I made the speaker showcase data-driven: engagements, testimonials, "
+            "and interviews render from one JavaScript data file, so a new event "
+            "is one entry, not new page code. YouTube loads only on click, and a "
+            "custom photo viewer supports keyboard, swipe, and focus return.",
+            "I integrated Formspree for working booking and contact forms, "
+            "including a multi-step form with conditional fields, and set up "
+            "clean routes with 308 redirects for every legacy URL, canonical "
+            "tags, a sitemap, structured data, and Open Graph metadata.",
+            "I wrote a Python (Pillow) pipeline that cut 7 MB+ photos to about "
+            "100 KB, with lazy loading, and delivered layouts tested from 320 px "
+            "to wide desktop with semantic HTML, ARIA states, and keyboard access.",
+        ],
+    },
     {
         "org": "Computer Science Academy Africa (CSA)",
         "role": "Web Developer, Website Maintenance &amp; Technical SEO "
@@ -473,7 +496,7 @@ LANGUAGES = (
 )
 
 REFEREES = [
-    ("Dr. Sofiat Olausebikan",
+    ("Dr. Sofiat Olaosebikan",
      "Founder, Computer Science Academy Africa (CSA)",
      "+44 7584 862761"),
     ("David Robert",
