@@ -7,7 +7,7 @@ Live site: https://melvintabitha.vercel.app/
 ## What's inside
 
 - A landing page with the usual sections: hero, projects, skills, services, about, CV and contact.
-- Case-study pages for selected projects (Anga Weather, StudyBuddy).
+- Case-study pages for selected projects (Anga Weather, StudyBuddy, Dr Sofiat Olaosebikan).
 - A `/projects` index page.
 - A custom 404 page.
 - A `cv/` folder with a CV and a one-page resume (both PDF, locked against editing), shown in a viewer page with Back to portfolio and Download buttons.
@@ -40,11 +40,13 @@ Live site: https://melvintabitha.vercel.app/
 ├── js/
 │   ├── main.js             # Theme toggle, nav, scroll reveal
 │   ├── terminal.js         # Terminal panel behaviour, key-click sound
-│   └── cv-viewer.js        # Renders the CV/resume pages (PDF.js)
+│   ├── cv-viewer.js        # Renders the CV/resume pages (PDF.js)
+│   └── certificates.js     # Certificate viewer for the Certifications section
 ├── projects/
 │   ├── index.html          # Projects index
 │   ├── anga-weather/       # Case study: Anga Weather
-│   └── studybuddy/         # Case study: StudyBuddy
+│   ├── studybuddy/         # Case study: StudyBuddy
+│   └── sofiat-olaosebikan/ # Case study: Dr Sofiat Olaosebikan (client work)
 ├── cv/
 │   ├── index.html          # CV / resume viewer (?doc=cv or ?doc=resume)
 │   ├── Melvin-Tabitha-CV.pdf

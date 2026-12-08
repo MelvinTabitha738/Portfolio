@@ -17,7 +17,7 @@
   var _src = (document.currentScript && document.currentScript.src) || "";
   var SITE_ROOT = _src.split("?")[0].replace(/\/js\/terminal\.js$/, "/") || "./";
 
-  var CV_URL = SITE_ROOT + "cv/Melvin-Tabitha-CV.pdf?v=6";
+  var CV_URL = SITE_ROOT + "cv/Melvin-Tabitha-CV.pdf?v=7";
   var CV_VIEW_URL = SITE_ROOT + "cv/index.html?doc=cv";
 
   /* ---- Static project + link data (kept in sync with the HTML) ----------- */
@@ -29,6 +29,7 @@
     email: "mailto:melvintabitha26@gmail.com",
     home: SITE_ROOT + "index.html",
     projects: SITE_ROOT + "projects/index.html",
+    certifications: SITE_ROOT + "index.html#certifications",
   };
 
   var PROJECTS = [
@@ -40,6 +41,21 @@
       live: "https://anga-gules.vercel.app/",
       code: "https://github.com/MelvinTabitha738/Anga-weather",
       study: SITE_ROOT + "projects/anga-weather/index.html",
+    },
+    {
+      key: "csa",
+      aliases: ["csa-africa", "csaafrica"],
+      name: "CSA Africa",
+      kind: "organisation website",
+      live: "https://www.csaafrica.org",
+    },
+    {
+      key: "sofiat",
+      aliases: ["sofiat-olaosebikan", "olaosebikan", "dr-sofiat"],
+      name: "Dr Sofiat Olaosebikan",
+      kind: "client website · paid · case study",
+      live: "https://sofiatolaosebikan.com",
+      study: SITE_ROOT + "projects/sofiat-olaosebikan/index.html",
     },
     {
       key: "studybuddy",
@@ -57,13 +73,6 @@
       kind: "business website · seo",
       live: "https://master-photography-kenya.vercel.app/",
       code: "https://github.com/MelvinTabitha738/MasterPhotographyKenya",
-    },
-    {
-      key: "csa",
-      aliases: ["csa-africa", "csaafrica"],
-      name: "CSA Africa",
-      kind: "organisation website",
-      live: "https://www.csaafrica.org",
     },
     {
       key: "ujamaaflow",
@@ -90,7 +99,7 @@
     ["data", "PostgreSQL · MySQL · SQLite · SQLAlchemy · Django ORM"],
     ["ai", "Gemini · Groq · grounded prompting · output verification · quota-aware fallbacks"],
     ["seo", "metadata · JSON-LD · sitemaps · performance · server-rendered content"],
-    ["deploy", "Vercel · Render · Neon · Oracle Cloud · gunicorn · whitenoise"],
+    ["deploy", "Vercel · Render · Neon · Oracle Cloud · Docker · Kubernetes · gunicorn · whitenoise"],
   ];
 
   var SERVICES = [
@@ -337,7 +346,7 @@
       },
     },
     open: {
-      summary: "open <target>: project, github, linkedin, whatsapp, email, home, projects",
+      summary: "open <target>: project, github, linkedin, whatsapp, email, home, projects, certifications",
       run: function (args) {
         if (!args.length) {
           line("usage: open <target>", "err");
@@ -406,7 +415,7 @@
 
   function openTargets() {
     var t = PROJECTS.map(function (p) { return p.key; });
-    return t.concat(["github", "linkedin", "whatsapp", "email", "instagram", "home", "projects"]);
+    return t.concat(["github", "linkedin", "whatsapp", "email", "instagram", "home", "projects", "certifications"]);
   }
 
   function resolveTarget(raw) {
@@ -423,6 +432,7 @@
     if (raw === "instagram" || raw === "ig") return { url: LINKS.instagram, label: "Instagram", external: true };
     if (raw === "home" || raw === "/") return { url: LINKS.home, label: "home", external: false };
     if (raw === "projects" || raw === "all") return { url: LINKS.projects, label: "projects", external: false };
+    if (raw === "certifications" || raw === "certificates" || raw === "certs") return { url: LINKS.certifications, label: "certifications", external: false };
     return null;
   }
 

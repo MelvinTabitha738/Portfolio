@@ -8,3 +8,7 @@ Thumbs.db
 
 # Local tooling
 node_modules/
+
+# Original certificate files (includes private school records); the site
+# uses the optimised copies in assets/img/certificates/
+MY_CERTIFICATIONS/
