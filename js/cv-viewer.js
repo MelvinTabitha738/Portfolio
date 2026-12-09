@@ -6,17 +6,19 @@
 (function () {
   "use strict";
 
-  // Bump a version here whenever its PDF is regenerated.
+  // The PDFs live in cv/ under these fixed names. To update the CV or resume,
+  // replace the file and deploy: no code change is needed, because Vercel
+  // serves cv/*.pdf with "must-revalidate", so visitors always get the latest.
   var DOCS = {
-    cv: { file: "Melvin-Tabitha-CV.pdf", v: 7, title: "CV" },
-    resume: { file: "Melvin-Tabitha-Resume.pdf", v: 7, title: "Resume" },
+    cv: { file: "Melvin-Tabitha-CV.pdf", title: "CV" },
+    resume: { file: "Melvin-Tabitha-Resume.pdf", title: "Resume" },
   };
   var WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   var FONTS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/";
 
   var params = new URLSearchParams(window.location.search);
   var doc = DOCS[params.get("doc")] || DOCS.cv;
-  var url = doc.file + "?v=" + doc.v;
+  var url = doc.file;
 
   var pagesEl = document.getElementById("main");
   var statusEl = document.getElementById("cv-status");

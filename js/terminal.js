@@ -17,7 +17,7 @@
   var _src = (document.currentScript && document.currentScript.src) || "";
   var SITE_ROOT = _src.split("?")[0].replace(/\/js\/terminal\.js$/, "/") || "./";
 
-  var CV_URL = SITE_ROOT + "cv/Melvin-Tabitha-CV.pdf?v=7";
+  var CV_URL = SITE_ROOT + "cv/Melvin-Tabitha-CV.pdf";
   var CV_VIEW_URL = SITE_ROOT + "cv/index.html?doc=cv";
 
   /* ---- Static project + link data (kept in sync with the HTML) ----------- */
@@ -53,9 +53,8 @@
       key: "sofiat",
       aliases: ["sofiat-olaosebikan", "olaosebikan", "dr-sofiat"],
       name: "Dr Sofiat Olaosebikan",
-      kind: "client website · paid · case study",
+      kind: "client website · vanilla js · seo",
       live: "https://sofiatolaosebikan.com",
-      study: SITE_ROOT + "projects/sofiat-olaosebikan/index.html",
     },
     {
       key: "studybuddy",
@@ -97,7 +96,7 @@
     ["backend", "Django · DRF · Flask · REST · JWT · Redis · circuit breakers"],
     ["frontend", "React (incl. 19) · Vite · TanStack Start · Tailwind · hand-written CSS"],
     ["data", "PostgreSQL · MySQL · SQLite · SQLAlchemy · Django ORM"],
-    ["ai", "Gemini · Groq · grounded prompting · output verification · quota-aware fallbacks"],
+    ["ai", "LLM API integration (e.g. Gemini, Groq) · grounded prompting · output verification · quota-aware fallbacks"],
     ["seo", "metadata · JSON-LD · sitemaps · performance · server-rendered content"],
     ["deploy", "Vercel · Render · Neon · Oracle Cloud · Docker · Kubernetes · gunicorn · whitenoise"],
   ];
