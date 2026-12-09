@@ -1352,6 +1352,49 @@ kbd {
 .project-card .chips {
   margin: 0.75rem 0 1.25rem;
 }
+
+/* "Read more" on project cards: only the description is shortened. The
+   metrics and the technology chips always stay visible. With JavaScript
+   off, the full text shows. */
+.js .project-body .desc:not(.is-open),
+.js .project-card .desc:not(.is-open) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.js .project-card .desc:not(.is-open) {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+/* The card's spare height goes above the chips rather than into the
+   clamped paragraph, so links stay aligned along the bottom of a row. */
+.js .project-card .desc {
+  flex: none;
+}
+.js .project-card .chips {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+/* With a visible button, the paragraph's bottom margin moves below it. */
+.project-body .desc.has-toggle,
+.project-card .desc.has-toggle {
+  margin-bottom: 0;
+}
+.project-body .desc-toggle {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+.project-card .desc-toggle {
+  margin: 0.15rem 0 0;
+}
+@media (max-width: 651px) {
+  .js .project-body .desc:not(.is-open) {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
 /* Single column (below 2 × 290px + gap): show the project name and category
    line before the screenshot. .body is flattened so its children can be
    ordered around the thumbnail; its padding moves onto the children. */
@@ -1382,22 +1425,183 @@ kbd {
   }
 }
 
-/* ---- Skills ------------------------------------------------------------------
-   Hairline grid: the 1px gaps show the border colour between cells. */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border);
+/* ---- Carousel (Skills, Services, Certifications) ---------------------------------------------
+   One sideways-scrolling row, so adding cards never makes a section taller.
+   Swipe, trackpad, the arrow buttons or the keyboard (focus the row, then the
+   arrow keys) all move it, and cards snap into place. Wide screens: the
+   arrows ride the row's edges. Narrower screens: they sit under the row with
+   the position dots, where they never cover a card's text. The controls only
+   appear when there is something to scroll to. */
+.carousel {
+  position: relative;
+}
+.carousel-track {
+  --cols: 3;
+  --gap: 1rem;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.carousel-track > * {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.carousel-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 1.25rem;
+}
+.js .carousel.has-overflow .carousel-controls {
+  display: flex;
+}
+.carousel-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-fact);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.carousel-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+.carousel-dot.is-active {
+  width: 22px;
+  background: var(--accent);
+}
+
+/* Soft fade on whichever side still has cards out of view. */
+.carousel::before,
+.carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.3s var(--ease);
+}
+.js .carousel.has-overflow::before,
+.js .carousel.has-overflow::after {
+  bottom: calc(44px + 1.25rem);
+}
+.carousel::before {
+  left: 0;
+  background: linear-gradient(to right, var(--carousel-fade, var(--bg)), transparent);
+}
+.carousel::after {
+  right: 0;
+  background: linear-gradient(to left, var(--carousel-fade, var(--bg)), transparent);
+}
+.carousel.can-prev::before,
+.carousel.can-next::after {
+  opacity: 1;
+}
+.section-alt .carousel {
+  --carousel-fade: var(--bg-alt);
+}
+
+@media (min-width: 1101px) {
+  .carousel-controls .carousel-btn {
+    position: absolute;
+    top: calc((100% - 44px - 1.25rem) / 2);
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .carousel-controls .carousel-prev {
+    left: -22px;
+  }
+  .carousel-controls .carousel-next {
+    right: -22px;
+  }
+  .carousel-controls .carousel-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .carousel-controls {
+    height: 44px;
+  }
+}
+@media (max-width: 980px) {
+  .carousel-track {
+    --cols: 2;
+  }
+}
+@media (max-width: 640px) {
+  .carousel-track {
+    --gap: 0.75rem;
+  }
+  /* One card at a time, with a slice of the next showing so it's obvious
+     the row continues. */
+  .carousel-track > * {
+    flex-basis: 86%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-dot,
+  .carousel-btn,
+  .carousel::before,
+  .carousel::after {
+    transition: none;
+  }
+}
+
+/* ---- Skills ------------------------------------------------------------------ */
+.skill-group {
+  position: relative;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-}
-.skill-group {
-  position: relative;
-  background: var(--bg-alt);
   padding: 2rem clamp(1.25rem, 2.5vw, 2.25rem) 2.25rem;
-  transition: background 0.5s var(--ease);
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
 }
 .skill-group::before {
   content: "";
@@ -1411,6 +1615,7 @@ kbd {
 }
 .skill-group:hover {
   background: var(--surface);
+  border-color: var(--border-strong);
 }
 .skill-group:hover::before {
   width: 100%;
@@ -1448,23 +1653,12 @@ kbd {
   color: var(--text);
   font-weight: 600;
 }
-@media (max-width: 980px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 600px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ---- Services ------------------------------------------------------------------
-   Three numbered columns divided by hairlines; a plum line draws across the top
+   Numbered columns divided by hairlines, in a carousel row; a plum line draws across the top
    of the one under the pointer. */
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --gap: 0px;
   border-top: 1px solid var(--border);
 }
 .service {
@@ -1547,18 +1741,12 @@ kbd {
   text-decoration: none;
 }
 @media (max-width: 860px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
   .service {
     display: grid;
     grid-template-columns: 52px 1fr;
+    grid-template-rows: auto 1fr auto;
     column-gap: 1rem;
-    padding: 2rem 0;
-  }
-  .service + .service {
-    border-left: 0;
-    border-top: 1px solid var(--border);
+    padding: 2rem 1.25rem;
   }
   .service:hover {
     background: transparent;
@@ -1607,6 +1795,37 @@ kbd {
 .about-copy p:first-child strong {
   font-style: italic;
   color: var(--accent);
+}
+/* "Read more": the first paragraph always shows; the rest opens on request.
+   Without JavaScript everything is visible and the button stays hidden. */
+.js .about-copy:not(.is-open) .about-more {
+  display: none;
+}
+.about-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.about-toggle:hover {
+  text-decoration-thickness: 2px;
+}
+.about-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.about-toggle[hidden] {
+  display: none;
 }
 
 /* ---- CV & resume ----------------------------------------------------------- */
@@ -2153,13 +2372,9 @@ kbd {
   opacity: 1;
   transform: none;
 }
-.js .skills-grid > .reveal:nth-child(3n + 2),
-.js .services-grid > .reveal:nth-child(3n + 2),
 .js .card-grid > .reveal:nth-child(3n + 2) {
   transition-delay: 0.1s, 0.1s, 0s, 0s, 0s;
 }
-.js .skills-grid > .reveal:nth-child(3n),
-.js .services-grid > .reveal:nth-child(3n),
 .js .card-grid > .reveal:nth-child(3n) {
   transition-delay: 0.2s, 0.2s, 0s, 0s, 0s;
 }
@@ -2723,16 +2938,17 @@ body[data-term-open="true"] {
   border: 0;
 }
 /* Flex rather than grid so an unfinished last row sits centred. */
+/* The grid is a carousel row (see Carousel). The extra bottom padding leaves
+   room for the hover shadow, which the scroller would otherwise clip. */
 .cert-grid {
   --cols: 3;
   --gap: clamp(18px, 2.5vw, 28px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap);
   margin: 0;
-  padding: 0;
+  padding: 2px 2px 28px;
   list-style: none;
+}
+.cert-grid + .carousel-controls {
+  margin-top: 0;
 }
 .cert-card {
   flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
@@ -3023,7 +3239,8 @@ html.viewer-open {
   line-clamp: 3;
   overflow: hidden;
 }
-.cert-toggle {
+.cert-toggle,
+.desc-toggle {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -3040,7 +3257,8 @@ html.viewer-open {
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.cert-toggle[hidden] {
+.cert-toggle[hidden],
+.desc-toggle[hidden] {
   display: none;
 }
 @media (max-width: 1100px) {
@@ -3058,8 +3276,10 @@ html.viewer-open {
 }
 @media (max-width: 640px) {
   .cert-grid {
-    --cols: 1;
-    --gap: 16px;
+    --gap: 12px;
+  }
+  .cert-card {
+    flex-basis: 86%;
   }
   .cert-info h3 {
     font-size: 1.2rem;

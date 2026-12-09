@@ -73,6 +73,54 @@
 
   /* ---- Reveal on scroll --------------------------------------------------- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---- Project cards: "Read more" -------------------------------------
+     Only the description is shortened; metrics and chips stay visible. The
+     button only shows where the text is actually cut off. */
+  var descToggles = [];
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".project-body .desc, .project-card .desc"),
+    function (desc, i) {
+      desc.id = desc.id || "project-desc-" + (i + 1);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "desc-toggle";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", desc.id);
+      btn.textContent = "Read more";
+      btn.addEventListener("click", function () {
+        var open = desc.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Show less" : "Read more";
+      });
+      desc.insertAdjacentElement("afterend", btn);
+      descToggles.push({ desc: desc, btn: btn });
+    }
+  );
+  function syncDescToggles() {
+    descToggles.forEach(function (t) {
+      if (t.desc.classList.contains("is-open")) return;
+      t.btn.hidden = t.desc.scrollHeight <= t.desc.clientHeight + 1;
+      t.desc.classList.toggle("has-toggle", !t.btn.hidden);
+    });
+  }
+  if (descToggles.length) {
+    syncDescToggles();
+    window.addEventListener("resize", syncDescToggles);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncDescToggles);
+  }
+
+  /* ---- About: "Read more" -------------------------------------------- */
+  var aboutBtn = document.querySelector(".about-toggle");
+  if (aboutBtn) {
+    var aboutCopy = aboutBtn.closest(".about-copy");
+    aboutBtn.hidden = false;
+    aboutBtn.addEventListener("click", function () {
+      var open = aboutCopy.classList.toggle("is-open");
+      aboutBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      aboutBtn.textContent = open ? "Show less" : "Read more";
+    });
+  }
+
   var revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length && "IntersectionObserver" in window && !reduced) {
     var ro = new IntersectionObserver(

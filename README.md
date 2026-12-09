@@ -41,6 +41,7 @@ Live site: https://melvintabitha.vercel.app/
 │   ├── main.js             # Theme toggle, nav, scroll reveal
 │   ├── terminal.js         # Terminal panel behaviour, key-click sound
 │   ├── cv-viewer.js        # Renders the CV/resume pages (PDF.js)
+│   ├── carousel.js         # Sideways rows for Skills, Services and Certifications
 │   └── certificates.js     # Certificate viewer for the Certifications section
 ├── projects/
 │   ├── index.html          # Projects index

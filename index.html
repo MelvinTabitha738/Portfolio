@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=45">
+  <link rel="stylesheet" href="css/main.css?v=49">
   <script>document.documentElement.classList.replace("no-js","js");</script>
   <script>
     /* Apply the chosen theme before paint so the page never flashes the wrong
@@ -339,8 +339,9 @@
           <h2 class="section-title">What I work with</h2>
           <p class="section-intro">Everything below is something I actively work with. Most of it is used in the live projects on this site; the rest comes from day-to-day engineering outside the portfolio.</p>
         </header>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
+        <div class="carousel reveal" data-carousel>
+        <div class="skills-grid carousel-track" id="skills-track" tabindex="0" role="region" aria-label="Skill groups, scroll sideways for more">
+          <div class="skill-group">
             <h3>// languages</h3>
             <ul>
               <li><strong>Python</strong>: Django, DRF, Flask</li>
@@ -349,17 +350,17 @@
               <li><strong>HTML &amp; CSS</strong>: semantic, accessible</li>
             </ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>// backend</h3>
             <ul>
-              <li><strong>REST API design</strong>: DRF, Flask</li>
+              <li><strong>REST API design</strong>: Django, DRF, Flask</li>
               <li><strong>Auth</strong>: JWT rotation, OAuth verification, Argon2</li>
               <li><strong>Caching &amp; rate limiting</strong>: Redis, circuit breakers</li>
               <li><strong>Payment integrations</strong>: M-Pesa Daraja API (STK Push), webhook verification</li>
               <li><strong>PostgreSQL</strong>, MySQL, SQLite, SQLAlchemy &amp; Django ORM</li>
             </ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>// frontend</h3>
             <ul>
               <li><strong>React</strong>: hooks, custom state, React 19</li>
@@ -368,7 +369,7 @@
               <li><strong>Accessibility</strong>: WCAG contrast, ARIA, reduced motion</li>
             </ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>// ai integration</h3>
             <ul>
               <li><strong>LLM API integration</strong>: any provider; used Gemini and Groq (Llama 3.1) in production</li>
@@ -377,7 +378,7 @@
               <li><strong>Quota-aware fallbacks</strong> across models</li>
             </ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>// seo</h3>
             <ul>
               <li><strong>Technical SEO</strong>: metadata, sitemaps, canonicals</li>
@@ -386,7 +387,7 @@
               <li><strong>Server-rendered content</strong> search engines can read</li>
             </ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>// tooling &amp; deploys</h3>
             <ul>
               <li><strong>Git &amp; GitHub</strong></li>
@@ -397,6 +398,16 @@
               <li><strong>gunicorn, whitenoise</strong>, environment-driven config</li>
             </ul>
           </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn carousel-prev" type="button" aria-controls="skills-track" aria-label="Previous skills">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" aria-hidden="true"></div>
+          <button class="carousel-btn carousel-next" type="button" aria-controls="skills-track" aria-label="Next skills">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
         </div>
       </div>
     </section>
@@ -410,8 +421,9 @@
           <h2 class="section-title">How I can help</h2>
           <p class="section-intro">For companies hiring developers, and for businesses that need to be built, or found, online.</p>
         </header>
-        <div class="services-grid">
-          <div class="service reveal">
+        <div class="carousel reveal" data-carousel>
+        <div class="services-grid carousel-track" id="services-track" tabindex="0" role="region" aria-label="Services, scroll sideways for more">
+          <div class="service">
             <p class="num">01</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg></div>
             <h3>Web application development</h3>
@@ -422,7 +434,7 @@
             </p>
             <p class="evidence"><a href="projects/anga-weather/index.html">Evidence: the Anga case study →</a></p>
           </div>
-          <div class="service reveal">
+          <div class="service">
             <p class="num">02</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19"/><circle cx="6" cy="6.5" r=".6" fill="currentColor"/><circle cx="8.4" cy="6.5" r=".6" fill="currentColor"/></svg></div>
             <h3>Business websites</h3>
@@ -433,7 +445,7 @@
             </p>
             <p class="evidence"><a href="https://master-photography-kenya.vercel.app/" rel="noopener">Evidence: Master Photography Kenya ↗</a></p>
           </div>
-          <div class="service reveal">
+          <div class="service">
             <p class="num">03</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M8 11.5l2 2 4-4.5"/></svg></div>
             <h3>Technical SEO</h3>
@@ -444,6 +456,16 @@
             </p>
             <p class="evidence"><a href="#contact">Ask about an SEO review →</a></p>
           </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn carousel-prev" type="button" aria-controls="services-track" aria-label="Previous services">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" aria-hidden="true"></div>
+          <button class="carousel-btn carousel-next" type="button" aria-controls="services-track" aria-label="Next services">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
         </div>
       </div>
     </section>
@@ -464,6 +486,7 @@
             the quota runs out, the upstream API lies about its headers, or the user is on a
             slow connection</strong>.
           </p>
+          <div class="about-more" id="about-more">
           <p>
             My habit is to verify rather than assume. For Anga I probed the provider’s live API
             and found its documented rate-limit headers didn’t exist. That discovery shaped the
@@ -477,6 +500,8 @@
             found. If that sounds like something you’re working on, <a href="#contact">get in
             touch</a>.
           </p>
+          </div>
+          <button class="about-toggle" type="button" aria-expanded="false" aria-controls="about-more" hidden>Read more</button>
         </div>
       </div>
     </section>
@@ -512,10 +537,11 @@
           <span class="eyebrow">~/certifications</span>
           <span class="rule" aria-hidden="true"></span>
           <h2 class="section-title" id="certifications-title">Certifications</h2>
-          <p class="section-intro">Programmes I’ve completed and recognition I’ve received, most recent first. Select <strong>View certificate</strong> to see the original.</p>
+          <p class="section-intro">Programmes I’ve completed and recognition I’ve received, most recent first.</p>
         </header>
-        <ul class="cert-grid">
-          <li class="cert-card reveal">
+        <div class="carousel reveal" data-carousel>
+        <ul class="cert-grid carousel-track" id="cert-track" tabindex="0" aria-label="Certificates, scroll sideways for more">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/inuka-mombasa-2026.jpg" data-w="1080" data-h="760" data-title="INUKA Mombasa 2026" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/inuka-mombasa-2026-thumb.jpg" alt="" width="720" height="507" loading="lazy">
             </a>
@@ -533,7 +559,7 @@
               <a class="cert-link" href="https://csaafrica.org/inuka-mombasa.html" rel="noopener">Event page <span aria-hidden="true">↗</span></a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/must-innovators-club.jpg" data-w="1280" data-h="879" data-title="Web Development Club" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/must-innovators-club-thumb.jpg" alt="" width="720" height="494" loading="lazy">
             </a>
@@ -550,7 +576,7 @@
               <a class="cert-view cert-open" href="assets/img/certificates/must-innovators-club.jpg" data-w="1280" data-h="879" data-title="Web Development Club" aria-label="View certificate: Web Development Club" data-alt="Meru University Science Innovators Club Certificate of Appreciation presented to Melvine Tabitha Opondo for commitment and contributions as a member throughout the year, dated 17 September 2025">View certificate</a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/csa-africa-2025.jpg" data-w="1600" data-h="1236" data-title="Python for Software Engineering" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/csa-africa-2025-thumb.jpg" alt="" width="720" height="556" loading="lazy">
             </a>
@@ -568,7 +594,7 @@
               <a class="cert-link" href="projects/index.html#ujamaaflow">See UjamaaFlow <span aria-hidden="true">→</span></a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/devtown-appreciation.jpg" data-w="680" data-h="489" data-title="Community Support" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/devtown-appreciation.jpg" alt="" width="680" height="489" loading="lazy">
             </a>
@@ -585,7 +611,7 @@
               <a class="cert-view cert-open" href="assets/img/certificates/devtown-appreciation.jpg" data-w="680" data-h="489" data-title="Community Support" aria-label="View certificate: Community Support" data-alt="DevTown Certificate of Appreciation presented to Melvine Tabitha Opondo in recognition of continuing support to help grow the community, issued 15 May 2025">View certificate</a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/plp-software-engineering.jpg" data-w="1600" data-h="1131" data-title="Software Engineering" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/plp-software-engineering-thumb.jpg" alt="" width="720" height="509" loading="lazy">
             </a>
@@ -602,7 +628,7 @@
               <a class="cert-view cert-open" href="assets/img/certificates/plp-software-engineering.jpg" data-w="1600" data-h="1131" data-title="Software Engineering" aria-label="View certificate: Software Engineering" data-alt="Power Learn Project Certificate of Achievement for a 16-week programme in software development with a specialisation in software testing">View certificate</a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/workmate-fellowship.jpg" data-w="1600" data-h="1132" data-title="Students Tech Fellowship" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/workmate-fellowship-thumb.jpg" alt="" width="720" height="509" loading="lazy">
             </a>
@@ -618,7 +644,7 @@
               <a class="cert-view cert-open" href="assets/img/certificates/workmate-fellowship.jpg" data-w="1600" data-h="1132" data-title="Students Tech Fellowship" aria-label="View certificate: Students Tech Fellowship" data-alt="Workmate Technologies and RACE Africa Certificate of Participation presented to Melvin Tabitha for completing the Workmate students tech fellowship program">View certificate</a>
             </p>
           </li>
-          <li class="cert-card reveal">
+          <li class="cert-card">
             <a class="cert-thumb cert-open" href="assets/img/certificates/alx-ai-career-essentials.jpg" data-w="1280" data-h="720" data-title="AI Career Essentials" tabindex="-1" aria-hidden="true">
               <img src="assets/img/certificates/alx-ai-career-essentials-thumb.jpg" alt="" width="720" height="405" loading="lazy">
             </a>
@@ -637,6 +663,16 @@
             </p>
           </li>
         </ul>
+        <div class="carousel-controls">
+          <button class="carousel-btn carousel-prev" type="button" aria-controls="cert-track" aria-label="Previous certificates">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" aria-hidden="true"></div>
+          <button class="carousel-btn carousel-next" type="button" aria-controls="cert-track" aria-label="Next certificates">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -740,7 +776,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=18" defer></script>
+  <script src="js/main.js?v=21" defer></script>
+  <script src="js/carousel.js?v=1" defer></script>
   <script src="js/certificates.js?v=4" defer></script>
   <script src="js/terminal.js?v=20" defer></script>
 </body>
