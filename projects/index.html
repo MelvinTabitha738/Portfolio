@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects — Melvin Tabitha</title>
-  <meta name="description" content="All seven of Melvin Tabitha's software projects: full-stack web applications, AI integrations and business websites, each with a live deployment and, where available, source code.">
+  <meta name="description" content="All eight of Melvin Tabitha's software projects: full-stack web applications, payment and AI integrations and business websites, each with a live deployment and, where available, source code.">
   <link rel="canonical" href="https://melvintabitha.vercel.app/projects/">
   <meta name="theme-color" content="#fcf8f5">
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preload" href="../assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/main.css?v=49">
+  <link rel="stylesheet" href="../css/main.css?v=59">
   <script>document.documentElement.classList.replace("no-js","js");</script>
   <script>
     (function () {
@@ -50,6 +50,7 @@
         <a href="../index.html#services">Services</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#certifications">Certifications</a>
+        <a href="../index.html#events">Events</a>
         <a href="../index.html#contact">Contact</a>
         <a class="nav-cv" href="../cv/index.html?doc=cv">CV</a>
         <div class="nav-social" role="group" aria-label="Contact links">
@@ -69,7 +70,7 @@
         <span class="eyebrow">~/projects · ls -la</span>
         <h1 class="section-title">All projects</h1>
         <p class="section-intro">
-          Seven projects, seven live deployments. The strongest two have full engineering case
+          Eight projects, eight live deployments. The strongest two have full engineering case
           studies; every entry links to the running application so you can judge the work
           yourself.
         </p>
@@ -184,6 +185,28 @@
             </div>
           </article>
 
+          <article class="project-card reveal" id="urban-coffee">
+            <a class="thumb" href="https://urban-coffee-nu.vercel.app/" rel="noopener" aria-label="Open Urban Coffee live site">
+              <img src="../assets/img/projects/urban-coffee.jpg" alt="Urban Coffee homepage: a “Best Coffee” headline with Order Now and Contact Now buttons beside a splashing coffee cup" width="1440" height="900" loading="lazy">
+            </a>
+            <div class="body">
+              <p class="project-kind">full-stack · payment api integration</p>
+              <h3>Urban Coffee</h3>
+              <p class="desc">
+                A static coffee shop website extended into a full-stack application: I built a Django
+                backend and integrated M-Pesa payments through Safaricom’s Daraja API. Guest checkout
+                sends an STK Push, and the frontend polls the order until the payment completes or is
+                cancelled. The frontend began as a responsive-design learning project; the backend was
+                built to learn payment API integration end to end. Successful and cancelled payments
+                were tested in the Daraja sandbox, so no real money is processed.
+              </p>
+              <ul class="chips"><li>Django</li><li>Daraja API</li><li>M-Pesa STK Push</li><li>JavaScript</li><li>Render</li><li>Vercel</li></ul>
+              <p class="project-links">
+                <a href="https://urban-coffee-nu.vercel.app/" rel="noopener">Live <span class="arrow">↗</span></a>
+              </p>
+            </div>
+          </article>
+
           <article class="project-card reveal" id="ujamaaflow">
             <a class="thumb" href="https://ujamaaflow-cock.onrender.com" rel="noopener" aria-label="Open UjamaaFlow live app">
               <img src="../assets/img/projects/ujamaaflow.jpg" alt="UjamaaFlow homepage" width="1440" height="900" loading="lazy">
@@ -249,7 +272,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=21" defer></script>
-  <script src="../js/terminal.js?v=20" defer></script>
+  <script src="../js/main.js?v=24" defer></script>
+  <script src="../js/terminal.js?v=24" defer></script>
 </body>
 </html>

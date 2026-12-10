@@ -30,6 +30,7 @@
     home: SITE_ROOT + "index.html",
     projects: SITE_ROOT + "projects/index.html",
     certifications: SITE_ROOT + "index.html#certifications",
+    events: SITE_ROOT + "index.html#events",
   };
 
   var PROJECTS = [
@@ -74,6 +75,13 @@
       code: "https://github.com/MelvinTabitha738/MasterPhotographyKenya",
     },
     {
+      key: "urban-coffee",
+      aliases: ["coffee", "urban", "urbancoffee"],
+      name: "Urban Coffee",
+      kind: "full-stack · payment api integration",
+      live: "https://urban-coffee-nu.vercel.app/",
+    },
+    {
       key: "ujamaaflow",
       aliases: ["uf", "ujamaa", "ujamaa-flow"],
       name: "UjamaaFlow",
@@ -96,6 +104,7 @@
     ["backend", "Django · DRF · Flask · REST · JWT · Redis · circuit breakers"],
     ["frontend", "React (incl. 19) · Vite · TanStack Start · Tailwind · hand-written CSS"],
     ["data", "PostgreSQL · MySQL · SQLite · SQLAlchemy · Django ORM"],
+    ["migration", "Pandas · NumPy · OpenPyXL · SQLAlchemy · on-premise & cloud database migration (e.g. MySQL ↔ PostgreSQL) · validation & reconciliation"],
     ["ai", "LLM API integration (e.g. Gemini, Groq) · grounded prompting · output verification · quota-aware fallbacks"],
     ["seo", "metadata · JSON-LD · sitemaps · performance · server-rendered content"],
     ["deploy", "Vercel · Render · Neon · Oracle Cloud · Docker · Kubernetes · gunicorn · whitenoise"],
@@ -105,6 +114,7 @@
     ["01 · web apps", "Full-stack applications built to behave well under real constraints (quotas, free tiers, slow networks)."],
     ["02 · websites", "Fast, professional business websites with contact flows Kenyan customers actually use (WhatsApp included)."],
     ["03 · technical seo", "Site structure, metadata, structured data, sitemaps, performance: the engineering fundamentals."],
+    ["04 · data migration", "Extraction, cleaning, schema mapping and loading in Python, with validation and source-to-target reconciliation."],
   ];
 
   /* ---- Small helpers ---------------------------------------------------- */
@@ -345,7 +355,7 @@
       },
     },
     open: {
-      summary: "open <target>: project, github, linkedin, whatsapp, email, home, projects, certifications",
+      summary: "open <target>: project, github, linkedin, whatsapp, email, home, projects, certifications, events",
       run: function (args) {
         if (!args.length) {
           line("usage: open <target>", "err");
@@ -414,7 +424,7 @@
 
   function openTargets() {
     var t = PROJECTS.map(function (p) { return p.key; });
-    return t.concat(["github", "linkedin", "whatsapp", "email", "instagram", "home", "projects", "certifications"]);
+    return t.concat(["github", "linkedin", "whatsapp", "email", "instagram", "home", "projects", "certifications", "events"]);
   }
 
   function resolveTarget(raw) {
@@ -432,6 +442,7 @@
     if (raw === "home" || raw === "/") return { url: LINKS.home, label: "home", external: false };
     if (raw === "projects" || raw === "all") return { url: LINKS.projects, label: "projects", external: false };
     if (raw === "certifications" || raw === "certificates" || raw === "certs") return { url: LINKS.certifications, label: "certifications", external: false };
+    if (raw === "events" || raw === "experiences") return { url: LINKS.events, label: "events", external: false };
     return null;
   }
 

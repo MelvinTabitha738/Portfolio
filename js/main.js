@@ -78,7 +78,7 @@
      button only shows where the text is actually cut off. */
   var descToggles = [];
   Array.prototype.forEach.call(
-    document.querySelectorAll(".project-body .desc, .project-card .desc"),
+    document.querySelectorAll(".project-body .desc, .project-card .desc, .service .desc"),
     function (desc, i) {
       desc.id = desc.id || "project-desc-" + (i + 1);
       var btn = document.createElement("button");
@@ -108,6 +108,35 @@
     window.addEventListener("resize", syncDescToggles);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncDescToggles);
   }
+
+  /* ---- Skill cards: "Show more" ---------------------------------------
+     Cards with more than four items show the first four (or as many as the
+     card's data-show says); the rest open on request, so a long card doesn't
+     make the whole row taller. */
+  var SKILLS_SHOWN = 4;
+  Array.prototype.forEach.call(document.querySelectorAll(".skill-group"), function (group, i) {
+    var list = group.querySelector("ul");
+    var shown = +group.getAttribute("data-show") || SKILLS_SHOWN;
+    if (!list || list.children.length <= shown) return;
+    Array.prototype.forEach.call(list.children, function (li, n) {
+      if (n >= shown) li.classList.add("skill-extra");
+    });
+    list.id = list.id || "skill-list-" + (i + 1);
+    group.classList.add("is-clamped");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "desc-toggle skill-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", list.id);
+    var extra = list.children.length - shown;
+    btn.textContent = "Show more (+" + extra + ")";
+    btn.addEventListener("click", function () {
+      var open = group.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show less" : "Show more (+" + extra + ")";
+    });
+    list.insertAdjacentElement("afterend", btn);
+  });
 
   /* ---- About: "Read more" -------------------------------------------- */
   var aboutBtn = document.querySelector(".about-toggle");
@@ -293,7 +322,8 @@
     var roleReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var roles = [
       { text: "Software Developer", tag: "identity", cls: "" },
-      { text: "Search Engine Optimization (SEO)", tag: "also offers", cls: "secondary" }
+      { text: "Search Engine Optimization (SEO)", tag: "also offers", cls: "secondary" },
+      { text: "Data Migration", tag: "also offers", cls: "secondary" }
     ];
     if (roleReduced) {
       // Reduced motion: no typing. Keep the identity static; append secondary.
@@ -303,7 +333,7 @@
       hint.className = "role-also";
       hint.style.marginLeft = "10px";
       hint.style.color = "var(--muted)";
-      hint.textContent = "· also offers " + roles[1].text;
+      hint.textContent = "· also offers " + roles.slice(1).map(function (r) { return r.text; }).join(" and ");
       roleText.parentNode.appendChild(hint);
     } else {
       // Start fully showing role 0 (already in markup). Pause, then cycle.

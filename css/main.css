@@ -1379,8 +1379,34 @@ kbd {
 }
 /* With a visible button, the paragraph's bottom margin moves below it. */
 .project-body .desc.has-toggle,
-.project-card .desc.has-toggle {
+.project-card .desc.has-toggle,
+.service .desc.has-toggle {
   margin-bottom: 0;
+}
+/* Service cards: only a paragraph longer than its neighbours gets clamped.
+   The card's spare height goes above the evidence link instead of into the
+   paragraph, and the button sits above the card-wide evidence link. */
+.js .service .desc:not(.is-open) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+.js .service .desc {
+  flex: none;
+}
+.js .service .evidence {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.service .desc-toggle {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0.15rem 0 0.75rem;
+  font-size: 0.9rem;
 }
 .project-body .desc-toggle {
   margin: 0.15rem 0 0.25rem;
@@ -1438,6 +1464,9 @@ kbd {
 .carousel-track {
   --cols: 3;
   --gap: 1rem;
+  /* Positioned so absolutely placed bits inside cards (e.g. screen-reader
+     labels) scroll with the row instead of widening the page. */
+  position: relative;
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
@@ -1467,33 +1496,41 @@ kbd {
 .js .carousel.has-overflow .carousel-controls {
   display: flex;
 }
+/* Solid plum with a light ring, so the arrows stand out against the cards
+   and the page in both themes. */
 .carousel-btn {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--accent-border);
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: var(--shadow-fact);
-  cursor: pointer;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease),
-    opacity 0.25s var(--ease);
-}
-.carousel-btn:hover:not(:disabled) {
+  border: 0;
   background: var(--accent);
   color: var(--accent-ink);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 24px -8px rgba(61, 26, 43, 0.55);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.carousel-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.carousel-btn:hover:not(:disabled) {
+  background: var(--accent-bright);
+  transform: scale(1.06);
 }
 .carousel-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .carousel-btn:disabled {
-  opacity: 0.35;
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent-border);
+  opacity: 0.45;
   cursor: default;
-  box-shadow: none;
 }
 .carousel-dots {
   display: flex;
@@ -1501,8 +1538,8 @@ kbd {
   gap: 8px;
 }
 .carousel-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -1511,7 +1548,7 @@ kbd {
   transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
 .carousel-dot.is-active {
-  width: 22px;
+  width: 26px;
   background: var(--accent);
 }
 
@@ -1530,7 +1567,7 @@ kbd {
 }
 .js .carousel.has-overflow::before,
 .js .carousel.has-overflow::after {
-  bottom: calc(44px + 1.25rem);
+  bottom: calc(var(--ctrl-h) + 1.25rem);
 }
 .carousel::before {
   left: 0;
@@ -1548,25 +1585,80 @@ kbd {
   --carousel-fade: var(--bg-alt);
 }
 
-@media (min-width: 1101px) {
-  .carousel-controls .carousel-btn {
-    position: absolute;
-    top: calc((100% - 44px - 1.25rem) / 2);
-    transform: translateY(-50%);
-    z-index: 2;
+/* Arrows ride the left and right edges of the row at every screen size,
+   centred on the cards, so they're always in view next to what they move.
+   Only the dots sit underneath. The arrow for a direction you can't go
+   disappears. */
+.carousel {
+  --ctrl-h: 12px;
+  --arrow: 48px;
+  --arrow-out: -24px;
+}
+.carousel-controls {
+  height: var(--ctrl-h);
+}
+.carousel-controls .carousel-btn {
+  position: absolute;
+  top: calc((100% - var(--ctrl-h) - 1.25rem) / 2);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: var(--arrow);
+  height: var(--arrow);
+}
+.carousel-controls .carousel-btn:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.06);
+}
+.carousel-controls .carousel-prev {
+  left: var(--arrow-out);
+}
+.carousel-controls .carousel-next {
+  right: var(--arrow-out);
+}
+.carousel-controls .carousel-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Rows with tall cards (Events): the side arrows sit level with the photo
+   (--arrow-top, set by js/carousel.js), and a second pair sits under the
+   cards beside the dots. */
+.carousel--split {
+  --ctrl-h: 48px;
+}
+.carousel--split .carousel-controls > .carousel-btn {
+  top: var(--arrow-top, 30%);
+}
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+.carousel-controls .carousel-bar .carousel-btn {
+  position: static;
+  transform: none;
+}
+.carousel-controls .carousel-bar .carousel-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+.carousel-controls .carousel-bar .carousel-btn:disabled {
+  opacity: 0.45;
+}
+/* Narrower gutters: smaller arrows that tuck just inside the edge. */
+@media (max-width: 1100px) {
+  .carousel {
+    --arrow: 44px;
+    --arrow-out: -12px;
   }
-  .carousel-controls .carousel-prev {
-    left: -22px;
+}
+@media (max-width: 640px) {
+  .carousel {
+    --arrow: 40px;
+    --arrow-out: -8px;
   }
-  .carousel-controls .carousel-next {
-    right: -22px;
-  }
-  .carousel-controls .carousel-btn:disabled {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .carousel-controls {
-    height: 44px;
+  .carousel-btn svg {
+    width: 20px;
+    height: 20px;
   }
 }
 @media (max-width: 980px) {
@@ -1652,6 +1744,14 @@ kbd {
 .skill-group li strong {
   color: var(--text);
   font-weight: 600;
+}
+/* "Show more" on long skill cards: the extra items stay hidden until
+   opened. Without JavaScript every item shows. */
+.skill-group.is-clamped:not(.is-open) .skill-extra {
+  display: none;
+}
+.skill-toggle {
+  margin-top: 0.75rem;
 }
 
 /* ---- Services ------------------------------------------------------------------
@@ -1739,6 +1839,20 @@ kbd {
 }
 .service .evidence a:hover {
   text-decoration: none;
+}
+/* Secondary link inside a service card (e.g. the migration diagram). It
+   sits above the card-wide evidence link so it stays clickable. */
+.service .service-diagram {
+  flex: none;
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.service-diagram a {
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 860px) {
   .service {
@@ -3436,5 +3550,481 @@ html.viewer-open {
   }
   .cert-card .cert-info > .cert-type {
     margin-bottom: 10px;
+  }
+}
+
+/* ---- Events & Experiences ------------------------------------------------------
+   Cards built by js/events.js from js/events-data.js, in a carousel row.
+   Photo with a "what I did" badge, title, role / location / date, the first
+   paragraph (the rest behind "Read more"), skills, and a button that opens
+   the photos or video in the viewer. */
+.event-grid {
+  --cols: 3;
+  --gap: clamp(18px, 2.5vw, 28px);
+  margin: 0;
+  padding: 2px 2px 28px;
+  list-style: none;
+}
+.event-grid + .carousel-controls {
+  margin-top: 0;
+}
+.event-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  transition: box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.event-card:hover {
+  border-color: var(--accent-border-soft);
+  box-shadow: var(--shadow-card);
+}
+.event-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.event-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.event-media.is-contain img {
+  object-fit: contain;
+}
+.event-card:hover .event-media img {
+  transform: scale(1.04);
+}
+.event-card:hover .event-media.is-contain img {
+  transform: none;
+}
+.event-kind {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+}
+.event-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px var(--accent-soft), 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+}
+.event-play svg {
+  margin-left: 3px;
+}
+.event-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem clamp(1rem, 2vw, 1.5rem) 1.35rem;
+}
+.event-title {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0 0 0.85rem;
+}
+.event-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 1rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.event-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.event-fact dt {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  color: var(--gold);
+}
+.event-fact dd {
+  margin: 0;
+  color: var(--muted);
+}
+.event-fact:first-child dd {
+  color: var(--text);
+  font-weight: 600;
+}
+.event-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.event-desc p {
+  margin: 0 0 0.75em;
+}
+.event-desc p:last-child {
+  margin-bottom: 0;
+}
+/* Collapsed: the first paragraph only, clamped. Without JS all text shows. */
+.js .event-card:not(.is-open) .event-desc p + p {
+  display: none;
+}
+/* Collapsed, the first paragraph is cut to two lines mid-word by
+   js/events.js (.event-short, hidden from screen readers); the full text
+   (.event-full) stays in the page for screen readers and shows when open. */
+.js .event-card:not(.is-open) .event-desc p:first-child {
+  margin: 0;
+}
+.event-short {
+  display: none;
+}
+.js .event-card:not(.is-open) .event-short {
+  display: inline;
+}
+.js .event-card:not(.is-open) .event-full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.event-toggle {
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.event-toggle[hidden] {
+  display: none;
+}
+.event-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.event-skills li {
+  padding: 3px 10px;
+  border: 1px solid var(--accent-border-soft);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--text);
+}
+.event-actions {
+  margin: auto 0 0;
+  padding-top: 1.1rem;
+}
+.event-view {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.event-view:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.event-view:focus-visible,
+.event-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.event-viewer-video {
+  background: #000;
+}
+.cert-viewer-actions [hidden] {
+  display: none;
+}
+.events-noscript {
+  text-align: center;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .event-grid {
+    --cols: 2;
+  }
+}
+@media (max-width: 640px) {
+  .event-grid {
+    --gap: 12px;
+  }
+  .event-card {
+    flex-basis: 86%;
+  }
+  .event-title {
+    font-size: 1.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-media img {
+    transition: none;
+  }
+}
+
+/* ---- Compact cards on phones ----------------------------------------------------
+   No single card should fill a phone screen. On narrow screens every card
+   gets a shorter picture, tighter spacing and slightly smaller type; long
+   text is already behind "Read more". Titles, roles, chips and links stay. */
+@media (max-width: 640px) {
+  /* Featured work (homepage) */
+  .project-feature {
+    padding: 1.5rem 0;
+  }
+  .project-links {
+    gap: 0.6rem 1.1rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
+  }
+  .project-body .tagline {
+    font-size: 0.95rem !important;
+  }
+  .project-feature .project-body > .project-num {
+    display: none;
+  }
+  .project-body h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .project-feature .project-body > .project-kind {
+    margin-bottom: 14px;
+  }
+  .project-feature .project-media,
+  .project-feature:nth-child(even) .project-media {
+    margin: 0 8px 22px 0;
+  }
+  .project-media::before,
+  .project-feature:nth-child(even) .project-media::before {
+    inset: 8px -8px -8px 8px;
+  }
+  .project-media img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+  .project-body .tagline {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .js .project-body .desc:not(.is-open),
+  .js .project-card .desc:not(.is-open) {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .project-body .desc,
+  .project-card .desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .metric {
+    margin: 0.6rem 0;
+    padding-left: 0.75rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .metric .mcap {
+    display: none;
+  }
+  /* The metrics open with "Read more", together with the full description. */
+  .js .project-body .desc:not(.is-open) ~ .metric {
+    display: none;
+  }
+  .project-media img {
+    aspect-ratio: 2 / 1;
+  }
+  .chips {
+    gap: 6px;
+    margin: 0.8rem 0 1rem;
+  }
+  .chips li {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+  .project-note {
+    font-size: 0.78rem;
+    margin-top: 0.6rem;
+  }
+  .project-award {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Project cards (projects page) */
+  .project-card .thumb {
+    aspect-ratio: 16 / 8;
+  }
+  .project-card .body > h3 {
+    padding-top: 18px;
+  }
+  .project-card .body > .project-kind {
+    margin-bottom: 12px;
+  }
+  .project-card .thumb {
+    margin-bottom: 14px;
+  }
+  .project-card .chips {
+    margin: 0.6rem 0 1rem;
+  }
+  .project-card .body > .project-links {
+    margin-bottom: 18px;
+  }
+
+  /* Events */
+  .event-media {
+    aspect-ratio: 16 / 9;
+  }
+  .event-kind {
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    font-size: 0.66rem;
+  }
+  .event-play {
+    width: 48px;
+    height: 48px;
+  }
+  .event-body {
+    padding: 1rem 1rem 1.1rem;
+  }
+  .event-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .event-facts {
+    gap: 3px;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .event-fact {
+    font-size: 0.8rem;
+  }
+  .event-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .event-skills {
+    gap: 5px;
+    margin-top: 0.6rem;
+  }
+  .event-skills li {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+  }
+  .event-actions {
+    padding-top: 0.8rem;
+  }
+  .event-view {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Certificates: the certificate is shown whole at nearly the same size
+     (a slightly shorter frame with a thinner margin); the rest tightens. */
+  .cert-card .cert-thumb {
+    aspect-ratio: 16 / 9.5;
+    margin-bottom: 12px;
+  }
+  .cert-thumb img {
+    inset: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+  }
+  .cert-info h3 {
+    font-size: 1.1rem;
+  }
+  .cert-card .cert-info > h3 {
+    padding-top: 10px;
+  }
+  .cert-card .cert-info > .cert-type {
+    margin-bottom: 8px;
+  }
+  .cert-skills {
+    margin-top: 8px;
+  }
+  .cert-actions {
+    padding-top: 6px;
+    padding-bottom: 12px;
+  }
+  .cert-highlights {
+    gap: 5px;
+  }
+  .cert-skills {
+    gap: 5px;
+  }
+
+  /* Skills and services */
+  .skill-group {
+    padding: 1.4rem 1.1rem 1.5rem;
+  }
+  .skill-group h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+  }
+  .skill-group ul {
+    font-size: 0.88rem;
+    gap: 0.45rem;
+  }
+  .service {
+    padding: 1.5rem 1.1rem;
+  }
+  .service h3 {
+    font-size: 1.3rem;
+  }
+  .service p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  /* Contact form */
+  .compose textarea {
+    min-height: 110px;
   }
 }

@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=49">
+  <link rel="stylesheet" href="css/main.css?v=59">
   <script>document.documentElement.classList.replace("no-js","js");</script>
   <script>
     /* Apply the chosen theme before paint so the page never flashes the wrong
@@ -46,7 +46,7 @@
       "https://www.linkedin.com/in/melvin-tabitha-5abb782a2/",
       "https://instagram.com/tabitha_can_do"
     ],
-    "knowsAbout": ["Software development", "Django", "React", "PostgreSQL", "REST APIs", "Technical SEO"]
+    "knowsAbout": ["Software development", "Django", "React", "PostgreSQL", "REST APIs", "Data migration", "Technical SEO"]
   }
   </script>
 </head>
@@ -69,6 +69,7 @@
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#certifications">Certifications</a>
+        <a href="#events">Events</a>
         <a href="#contact">Contact</a>
         <a class="nav-cv" href="#cv">CV</a>
         <div class="nav-social" role="group" aria-label="Contact links">
@@ -99,7 +100,8 @@
             From a Django service that stretches a 1,000-requests-a-month API quota into a
             reliable product, to an AI study tool that verifies its own output against the
             source notes. I care about software that holds up under real constraints.
-            I also help businesses get found, with technical SEO built in from the start.
+            I also help businesses get found, with technical SEO built in from the start, and
+            move their data safely between systems with Python migration pipelines.
           </p>
           <div class="hero-actions">
             <a class="btn" href="#work">Explore my work <span class="arrow" aria-hidden="true">→</span></a>
@@ -312,7 +314,6 @@
               pre-written. A custom audit script gates every release: missing alt text, broken
               links or invalid JSON-LD fail the build.
             </p>
-            <p class="metric"><span class="mark">▸</span> No frameworks, no trackers, no third-party requests, and an automated quality gate.</p>
             <ul class="chips">
               <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python SSG</li><li>JSON-LD</li>
             </ul>
@@ -325,7 +326,7 @@
         </article>
 
         <p class="section-cta">
-          <a class="btn btn-ghost" href="projects/index.html">View all seven projects <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="projects/index.html">View all eight projects <span class="arrow">→</span></a>
         </p>
       </div>
     </section>
@@ -358,6 +359,16 @@
               <li><strong>Caching &amp; rate limiting</strong>: Redis, circuit breakers</li>
               <li><strong>Payment integrations</strong>: M-Pesa Daraja API (STK Push), webhook verification</li>
               <li><strong>PostgreSQL</strong>, MySQL, SQLite, SQLAlchemy &amp; Django ORM</li>
+            </ul>
+          </div>
+          <div class="skill-group" data-show="3">
+            <h3>// data migration</h3>
+            <ul>
+              <li><strong>Extraction</strong>: Excel, CSV, JSON, APIs and relational databases</li>
+              <li><strong>Cleaning &amp; transformation</strong>: Pandas, NumPy, OpenPyXL</li>
+              <li><strong>Database migration</strong>: on-premise and cloud, across database systems (e.g. MySQL ↔ PostgreSQL), with SQLAlchemy, data mapping and schema transformation</li>
+              <li><strong>Validation</strong>: integrity checks, source-to-target reconciliation, missing and duplicate records</li>
+              <li><strong>Automation</strong>: error handling, logging, documentation and post-migration verification</li>
             </ul>
           </div>
           <div class="skill-group">
@@ -419,7 +430,7 @@
           <span class="eyebrow">~/services</span>
           <span class="rule" aria-hidden="true"></span>
           <h2 class="section-title">How I can help</h2>
-          <p class="section-intro">For companies hiring developers, and for businesses that need to be built, or found, online.</p>
+          <p class="section-intro">For companies hiring developers, and for businesses that need to be built, found online, or moved onto a new system.</p>
         </header>
         <div class="carousel reveal" data-carousel>
         <div class="services-grid carousel-track" id="services-track" tabindex="0" role="region" aria-label="Services, scroll sideways for more">
@@ -427,7 +438,7 @@
             <p class="num">01</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg></div>
             <h3>Web application development</h3>
-            <p>
+            <p class="desc">
               Full-stack applications: REST APIs, databases, auth, third-party integrations and
               the frontend on top. Built to behave well under real constraints (quotas, free
               tiers, slow networks), not just in the demo.
@@ -438,7 +449,7 @@
             <p class="num">02</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19"/><circle cx="6" cy="6.5" r=".6" fill="currentColor"/><circle cx="8.4" cy="6.5" r=".6" fill="currentColor"/></svg></div>
             <h3>Business websites</h3>
-            <p>
+            <p class="desc">
               Fast, professional websites for organisations and small businesses, built lean,
               accessible and easy to maintain, with contact flows that match how Kenyan customers
               actually reach out (WhatsApp included).
@@ -449,12 +460,25 @@
             <p class="num">03</p>
             <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/><path d="M8 11.5l2 2 4-4.5"/></svg></div>
             <h3>Technical SEO</h3>
-            <p>
+            <p class="desc">
               Making sure search engines can find, read and rank what you publish: site structure,
               metadata, structured data, sitemaps and performance. No ranking promises, just the
               engineering fundamentals done properly.
             </p>
             <p class="evidence"><a href="#contact">Ask about an SEO review →</a></p>
+          </div>
+          <div class="service">
+            <p class="num">04</p>
+            <div class="service-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6.5" cy="5.5" rx="4" ry="1.8"/><path d="M2.5 5.5v6c0 1 1.8 1.8 4 1.8s4-.8 4-1.8v-6"/><ellipse cx="17.5" cy="12.5" rx="4" ry="1.8"/><path d="M13.5 12.5v6c0 1 1.8 1.8 4 1.8s4-.8 4-1.8v-6"/><path d="M8 17h3.5m0 0-1.6-1.6m1.6 1.6-1.6 1.6"/></svg></div>
+            <h3>Data migration</h3>
+            <p class="desc">
+              Moving data between spreadsheets, files, APIs and databases without losing or
+              corrupting it. Extraction, cleaning and schema mapping in Python (Pandas, SQLAlchemy),
+              on-premise and cloud database migrations (for example MySQL to PostgreSQL), then validation and source-to-target reconciliation
+              so every record is accounted for. Logged, documented and verified after cutover.
+            </p>
+            <p class="service-diagram"><a href="assets/img/data-migration/migration-pipeline.png" data-lightbox data-title="Automated data migration pipeline" data-w="844" data-h="472" data-alt="Automated data migration pipeline: data from a CRM, an ERP and an API is extracted and validated; records that pass are transformed, cleaned and normalised, then loaded into a data warehouse that feeds an analytics dashboard, while failed records go to error handling and logging.">View my migration pipeline diagram</a></p>
+            <p class="evidence"><a href="#contact">Ask about a data migration →</a></p>
           </div>
         </div>
         <div class="carousel-controls">
@@ -676,6 +700,41 @@
       </div>
     </section>
 
+    <!-- ================= Events & Experiences =================
+         The cards are built by js/events.js from js/events-data.js.
+         To add an event, add an entry to js/events-data.js. -->
+    <section class="section" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">~/events</span>
+          <span class="rule" aria-hidden="true"></span>
+          <h2 class="section-title" id="events-title">Events &amp; Experiences</h2>
+          <p class="section-intro">Beyond the code: events I’ve organised, moderated, facilitated, spoken at and learned from, most recent first.</p>
+        </header>
+        <div class="carousel carousel--split reveal" data-carousel data-arrow-anchor=".event-media">
+        <ul class="event-grid carousel-track" id="events-track" tabindex="0" aria-label="Events, scroll sideways for more"></ul>
+        <div class="carousel-controls">
+          <button class="carousel-btn carousel-prev" type="button" aria-controls="events-track" aria-label="Previous events">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="carousel-btn carousel-next" type="button" aria-controls="events-track" aria-label="Next events">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-bar">
+            <button class="carousel-btn carousel-prev" type="button" aria-controls="events-track" aria-label="Previous events">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="carousel-dots" aria-hidden="true"></div>
+            <button class="carousel-btn carousel-next" type="button" aria-controls="events-track" aria-label="Next events">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        </div>
+        <noscript><p class="events-noscript">Turn on JavaScript to see my events, or find them on <a href="https://www.linkedin.com/in/melvin-tabitha-5abb782a2/" rel="noopener">LinkedIn</a>.</p></noscript>
+      </div>
+    </section>
+
     <!-- ================= Contact ================= -->
     <section class="section section-band" id="contact" aria-label="Contact">
       <div class="container">
@@ -763,6 +822,19 @@
     </div>
   </dialog>
 
+  <dialog class="cert-viewer event-viewer" id="event-viewer" aria-labelledby="event-viewer-title">
+    <div class="cert-viewer-bar">
+      <p class="cert-viewer-title" id="event-viewer-title"></p>
+      <div class="cert-viewer-actions">
+        <button type="button" class="cv-step" data-dir="-1" aria-label="Previous photo">←</button>
+        <span class="cv-count" aria-live="polite"></span>
+        <button type="button" class="cv-step" data-dir="1" aria-label="Next photo">→</button>
+        <button type="button" class="cv-close" aria-label="Close" autofocus>✕</button>
+      </div>
+    </div>
+    <div class="cert-viewer-stage"></div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container">
       <p><strong style="color:var(--text)">Melvin Tabitha</strong> — Software Developer · Kenya</p>
@@ -776,9 +848,11 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=21" defer></script>
-  <script src="js/carousel.js?v=1" defer></script>
+  <script src="js/main.js?v=24" defer></script>
+  <script src="js/events-data.js?v=3" defer></script>
+  <script src="js/events.js?v=6" defer></script>
+  <script src="js/carousel.js?v=3" defer></script>
   <script src="js/certificates.js?v=4" defer></script>
-  <script src="js/terminal.js?v=20" defer></script>
+  <script src="js/terminal.js?v=24" defer></script>
 </body>
 </html>

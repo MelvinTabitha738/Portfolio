@@ -10,8 +10,13 @@
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (root) {
     var track = root.querySelector(".carousel-track");
-    var prev = root.querySelector(".carousel-prev");
-    var next = root.querySelector(".carousel-next");
+    // A row can have more than one pair of arrows (e.g. beside the cards
+    // and again under them); they all work the same way.
+    var prevs = Array.prototype.slice.call(root.querySelectorAll(".carousel-prev"));
+    var nexts = Array.prototype.slice.call(root.querySelectorAll(".carousel-next"));
+    var prev = prevs[0];
+    var next = nexts[0];
+    var anchorSel = root.getAttribute("data-arrow-anchor");
     var dotsEl = root.querySelector(".carousel-dots");
     if (!track || !prev || !next) return;
     var cards = Array.prototype.slice.call(track.children);
@@ -39,8 +44,8 @@
       var width = cards[0] ? cards[0].getBoundingClientRect().width + gap : track.clientWidth;
       track.scrollBy({ left: dir * width, behavior: behavior() });
     }
-    prev.addEventListener("click", function () { step(-1); });
-    next.addEventListener("click", function () { step(1); });
+    prevs.forEach(function (b) { b.addEventListener("click", function () { step(-1); }); });
+    nexts.forEach(function (b) { b.addEventListener("click", function () { step(1); }); });
 
     function update() {
       var max = track.scrollWidth - track.clientWidth;
@@ -49,8 +54,15 @@
       root.classList.toggle("has-overflow", overflow);
       root.classList.toggle("can-prev", overflow && x > 2);
       root.classList.toggle("can-next", overflow && x < max - 2);
-      prev.disabled = !overflow || x <= 2;
-      next.disabled = !overflow || x >= max - 2;
+      prevs.forEach(function (b) { b.disabled = !overflow || x <= 2; });
+      nexts.forEach(function (b) { b.disabled = !overflow || x >= max - 2; });
+
+      // Side arrows centred on part of the card (e.g. the photo) rather than
+      // the middle of a tall card, so they sit where the eye already is.
+      if (anchorSel && cards[0]) {
+        var a = cards[0].querySelector(anchorSel);
+        if (a) root.style.setProperty("--arrow-top", (a.offsetTop + a.offsetHeight / 2) + "px");
+      }
 
       // A dot is active while its card is mostly in view.
       var box = track.getBoundingClientRect();

@@ -12,3 +12,7 @@ node_modules/
 # Original certificate files (includes private school records); the site
 # uses the optimised copies in assets/img/certificates/
 MY_CERTIFICATIONS/
+
+# Original event photos and video; the site uses the optimised copies in
+# assets/img/events/<event-id>/
+MY_EVENTS/
